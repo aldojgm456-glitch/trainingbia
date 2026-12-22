@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino da Bia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d6336c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff5f8,#1b1216);--card:light-dark(#ffffff,#26191f);--ink:light-dark(#1f2430,#f5eef1);--mut:light-dark(#6b7280,#b9a9b0);--line:light-dark(#f2e3e9,#3d2a32);--acc:#d6336c;--acc2:light-dark(#ffe3ee,#4a1f30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--acc);color:#fff;padding:20px 16px 14px}
+header .in{max-width:720px;margin:0 auto}
+h1{font:700 34px/1.05 Poppins,Inter,sans-serif;margin:0}
+.focus{margin:4px 0 12px;font-size:15px;opacity:.95}
+.bar{height:12px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .25s}
+.count{font-weight:800;font-size:15px;margin-top:6px}
+.tabs{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:14px;color:var(--mut);margin:10px 2px 0}
+</style>
+<header><div class="in">
+<h1>Treino da Bia</h1>
+<p class="focus" id="focus">Glúteo e posterior</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="count" id="count">Carregando…</div>
+</div></header>
+
+<style>
+#list{margin-top:14px;display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.row .ck{appearance:none;width:30px;height:30px;margin:0;border:2.5px solid var(--acc);border-radius:9px;display:grid;place-items:center;cursor:pointer;grid-row:span 2}
+.row .ck:checked{background:var(--acc)}
+.row .ck:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.nm{font-weight:800;line-height:1.3;padding-top:3px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut)}
+.meta b{color:var(--acc);font-weight:800}
+.kg{display:flex;align-items:center;gap:6px;margin-left:auto}
+.kg input{width:84px;min-height:40px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);text-align:right}
+.kg span{font-size:13px}
+.rm{grid-column:2;justify-self:start;border:0;background:none;color:#c92a2a;font-weight:700;font-size:14px;min-height:36px;padding:0;cursor:pointer;display:none}
+.edit .rm{display:block}
+.row.done{background:var(--acc2)}
+.row.done .nm{text-decoration:line-through;opacity:.6}
+.empty{text-align:center;color:var(--mut);padding:24px 8px}
+</style>
+<div class="wrap">
+<nav class="tabs" id="tabs">
+<button data-d="1">Seg</button><button data-d="2">Ter</button><button data-d="3">Qua</button><button data-d="4">Qui</button><button data-d="5">Sex</button>
+</nav>
+<p class="note" id="status" role="status"></p>
+<div id="list"></div>
+
+<style>
+form{margin-top:16px;background:var(--card);border:1px dashed var(--acc);border-radius:16px;padding:14px;display:grid;gap:10px}
+form h2{margin:0;font-size:17px}
+form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+form input{min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{min-height:46px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:800;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button{min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;font-weight:600;cursor:pointer}
+.tip{margin-top:16px;font-size:14px;color:var(--mut)}
+</style>
+<form id="add">
+<h2 id="addh">Adicionar exercício na segunda</h2>
+<label>Exercício<input id="fNome" required placeholder="Ex.: Agachamento sumô" autocomplete="off"></label>
+<div class="two">
+<label>Séries × reps<input id="fSeries" placeholder="3 × 12" autocomplete="off"></label>
+<label>Carga sugerida<input id="fCarga" placeholder="10 kg" autocomplete="off"></label>
+</div>
+<button class="btn" type="submit">Adicionar</button>
+</form>
+
+<div class="acts">
+<button id="edit" aria-pressed="false">Remover exercícios</button>
+<button id="week">Começar semana nova</button>
+</div>
+<p class="tip">Anote no campo "kg" o peso que você usou. Ele fica salvo e aparece de novo na semana seguinte, pra você saber de onde partir. Joelho: cada exercício só até onde não dói.</p>
+</div>
+
+<script>
+{
+const SEED=[{"dia":1,"ordem":1,"nome":"Elevação pélvica","series":"4 × 10–12","carga":"20–30 kg","peso":"40","feito":false},{"dia":1,"ordem":2,"nome":"Terra sumô","series":"4 × 8–10","carga":"20–30 kg","peso":"","feito":false},{"dia":1,"ordem":3,"nome":"Cadeira flexora","series":"3 × 12","carga":"10–15 kg","peso":"","feito":false},{"dia":1,"ordem":4,"nome":"Coice cruzado na polia","series":"3 × 12 cada perna","carga":"5–10 kg","peso":"","feito":false},{"dia":1,"ordem":5,"nome":"Cadeira abdutora","series":"3 × 15","carga":"20–30 kg","peso":"38","feito":false},{"dia":1,"ordem":6,"nome":"Esteira inclinada","series":"20 min","carga":"5–8% · ~5 km/h","peso":"","feito":false},{"dia":1,"ordem":7,"nome":"Flexora deitada","series":"4 x 15","carga":"25kg","peso":"25","feito":false},{"dia":2,"ordem":1,"nome":"Puxada frontal","series":"3 × 12","carga":"20–25 kg","peso":"","feito":false},{"dia":2,"ordem":2,"nome":"Remada baixa","series":"3 × 12","carga":"20–25 kg","peso":"","feito":false},{"dia":2,"ordem":3,"nome":"Supino na máquina","series":"3 × 12","carga":"10–15 kg","peso":"","feito":false},{"dia":2,"ordem":4,"nome":"Elevação lateral","series":"2 × 15","carga":"2–3 kg cada","peso":"","feito":false},{"dia":2,"ordem":5,"nome":"Face pull","series":"2 × 15","carga":"5–10 kg","peso":"","feito":false},{"dia":2,"ordem":6,"nome":"Prancha","series":"3 × 20–30 s","carga":"","peso":"","feito":false},{"dia":2,"ordem":7,"nome":"Dead bug","series":"3 × 10 cada lado","carga":"","peso":"","feito":false},{"dia":3,"ordem":1,"nome":"Leg press com pés no alto","series":"4 × 12","carga":"20–40 kg de anilhas","peso":"","feito":false},{"dia":3,"ordem":2,"nome":"Agachamento até banco alto","series":"3 × 10","carga":"corpo → 4–6 kg","peso":"","feito":false},{"dia":3,"ordem":3,"nome":"Elevação pélvica unilateral","series":"3 × 10 cada perna","carga":"","peso":"","feito":false},{"dia":3,"ordem":4,"nome":"Abdutora unilateral na polia","series":"3 × 12 cada perna","carga":"5–10 kg","peso":"","feito":false},{"dia":3,"ordem":5,"nome":"Panturrilha","series":"3 × 15","carga":"10–20 kg","peso":"","feito":false},{"dia":3,"ordem":6,"nome":"Cadeira extensora (só se não doer)","series":"2 × 15","carga":"5–10 kg","peso":"","feito":false},{"dia":4,"ordem":1,"nome":"Esteira inclinada ou elíptico","series":"30–40 min","carga":"","peso":"","feito":false},{"dia":4,"ordem":2,"nome":"Prancha lateral (joelho apoiado)","series":"3 × 20 s cada lado","carga":"","peso":"","feito":false},{"dia":4,"ordem":3,"nome":"Perdigueiro","series":"3 × 10 cada lado","carga":"","peso":"","feito":false},{"dia":4,"ordem":4,"nome":"Dead bug","series":"3 × 10 cada lado","carga":"","peso":"","feito":false},{"dia":5,"ordem":1,"nome":"Elevação pélvica","series":"3 × 12","carga":"20–30 kg","peso":"","feito":false},{"dia":5,"ordem":2,"nome":"Coice cruzado na polia","series":"3 × 12 cada perna","carga":"5–10 kg","peso":"","feito":false},{"dia":5,"ordem":3,"nome":"Cadeira flexora","series":"3 × 12","carga":"10–15 kg","peso":"","feito":false},{"dia":5,"ordem":4,"nome":"Remada unilateral (serrote)","series":"3 × 12 cada braço","carga":"6–8 kg","peso":"","feito":false},{"dia":5,"ordem":5,"nome":"Puxada com pegada neutra","series":"3 × 12","carga":"20–25 kg","peso":"","feito":false},{"dia":5,"ordem":6,"nome":"Esteira inclinada","series":"20 min","carga":"5–8% · ~5 km/h","peso":"","feito":false}];
+const FOCUS={1:"Glúteo e posterior",2:"Parte de cima + abdômen",3:"Perna (adaptada ao joelho)",4:"Cardio + abdômen",5:"Glúteo + costas"};
+const DAYN={1:"segunda",2:"terça",3:"quarta",4:"quinta",5:"sexta"};
+const $=id=>document.getElementById(id);
+let day=Math.min(5,Math.max(1,new Date().getDay()||1));
+if(new Date().getDay()===6)day=5;
+let items=new Map(), store=null, loaded=false, editing=false;
+const rows=new Map();
+
+/* ---- local fallback (only when db is unavailable) ---- */
+function localStore(){
+  const K="treino-bia-v1";let d={};
+  try{d=JSON.parse(localStorage.getItem(K))}catch(e){d=null}
+  if(!d){d={};SEED.forEach((v,i)=>d["s"+i]=v)}
+  let cb=null;const save=()=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}cb&&cb()};
+  return{all:()=>Object.entries(d).map(([id,v])=>({id,...v})),
+    sub(f){cb=f;f()},
+    async update(id,p){d[id]={...d[id],...p};save()},
+    async add(v){d["l"+Date.now()]=v;save()},
+    async del(id){delete d[id];save()},local:true};
+}
+
+function render(){
+  const list=$("list");
+  const mine=[...items.values()].filter(x=>x.dia===day).sort((a,b)=>(a.ordem??0)-(b.ordem??0));
+  const ids=new Set(mine.map(x=>x.id));
+  for(const [id,el] of rows) if(!ids.has(id)||+el.dataset.dia!==day){el.remove();rows.delete(id)}
+  let prev=null;
+  for(const it of mine){
+    let el=rows.get(it.id);
+    if(!el){el=mkRow(it.id);rows.set(it.id,el)}
+    el.dataset.dia=day;
+    fill(el,it);
+    const want=prev?prev.nextSibling:list.firstChild;
+    if(want!==el&&!el.contains(document.activeElement))list.insertBefore(el,want);
+    prev=el;
+  }
+  let em=$("emp");
+  if(!mine.length&&loaded){if(!em){em=document.createElement("p");em.id="emp";em.className="empty";list.append(em)}em.textContent="Nenhum exercício neste dia. Adicione um abaixo."}
+  else if(em)em.remove();
+  const n=mine.filter(x=>x.feito).length;
+  $("count").textContent=loaded?`${n} de ${mine.length} feitos na ${DAYN[day]}`:"Carregando…";
+  $("fill").style.width=(mine.length?n/mine.length*100:0)+"%";
+  $("focus").textContent=FOCUS[day];
+  $("addh").textContent="Adicionar exercício na "+DAYN[day];
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===day));
+}
+function mkRow(id){
+  const el=document.createElement("div");el.className="row";
+  el.innerHTML=`<input type="checkbox" class="ck" aria-label="Feito"><div class="nm"></div><div class="meta"><span class="s"></span><span class="c"></span><label class="kg"><input inputmode="decimal" aria-label="Peso usado em kg" placeholder="—"><span>kg</span></label></div><button class="rm" type="button">Remover</button>`;
+  const ck=el.querySelector(".ck"),kg=el.querySelector(".kg input"),rm=el.querySelector(".rm");
+  ck.addEventListener("change",()=>write(id,{feito:ck.checked}));
+  kg.addEventListener("change",()=>{const v=kg.value.trim().replace(",",".");write(id,{peso:v})});
+  kg.addEventListener("keydown",e=>{if(e.key==="Enter")kg.blur()});
+  rm.addEventListener("click",()=>{if(rm.dataset.sure){remove(id)}else{rm.dataset.sure=1;rm.textContent="Toque de novo pra remover";setTimeout(()=>{delete rm.dataset.sure;rm.textContent="Remover"},3000)}});
+  return el;
+}
+function fill(el,it){
+  el.classList.toggle("done",!!it.feito);
+  const ck=el.querySelector(".ck");if(ck.checked!==!!it.feito)ck.checked=!!it.feito;
+  el.querySelector(".nm").textContent=it.nome||"";
+  el.querySelector(".s").textContent=it.series||"";
+  const c=el.querySelector(".c");c.textContent="";if(it.carga){c.append("sugerido ");const b=document.createElement("b");b.textContent=it.carga;c.append(b)}
+  const kg=el.querySelector(".kg input");if(document.activeElement!==kg&&kg.value!==(it.peso||""))kg.value=it.peso||"";
+}
+async function write(id,p){
+  const cur=items.get(id);if(cur)items.set(id,{...cur,...p});render();
+  try{await store.update(id,p)}catch(e){status("Não consegui salvar agora. Tente de novo em instantes.")}
+}
+async function remove(id){
+  items.delete(id);render();
+  try{await store.del(id)}catch(e){status("Não consegui remover agora.")}
+}
+function status(t){$("status").textContent=t}
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;day=+b.dataset.d;render()});
+$("edit").addEventListener("click",()=>{editing=!editing;$("list").classList.toggle("edit",editing);$("edit").setAttribute("aria-pressed",editing);$("edit").textContent=editing?"Pronto":"Remover exercícios"});
+const wk=$("week");
+wk.addEventListener("click",async()=>{
+  if(!wk.dataset.sure){wk.dataset.sure=1;wk.textContent="Toque de novo: desmarca todos os dias";setTimeout(()=>{delete wk.dataset.sure;wk.textContent="Começar semana nova"},3000);return}
+  delete wk.dataset.sure;wk.textContent="Começar semana nova";
+  for(const it of [...items.values()].filter(x=>x.feito)){await write(it.id,{feito:false})}
+  status("Semana nova: tudo desmarcado. Os pesos anotados continuam lá.");
+});
+$("add").addEventListener("submit",async e=>{
+  e.preventDefault();if(!store)return;
+  const nome=$("fNome").value.trim();if(!nome)return;
+  const ord=Math.max(0,...[...items.values()].filter(x=>x.dia===day).map(x=>x.ordem??0))+1;
+  const v={dia:day,ordem:ord,nome,series:$("fSeries").value.trim(),carga:$("fCarga").value.trim(),feito:false,peso:""};
+  try{await store.add(v);$("add").reset();status("Adicionado na "+DAYN[day]+".")}catch(err){status(err&&err.code==="quota_exceeded"?"A lista está cheia: remova algum exercício.":"Não consegui adicionar agora.")}
+});
+render();
+
+(async()=>{
+  const ls=localStore();store={update:ls.update,add:ls.add,del:ls.del};
+  ls.sub(()=>{items=new Map(ls.all().map(x=>[x.id,x]));loaded=true;render()});
+  navigator.storage?.persist?.();
+})();
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
